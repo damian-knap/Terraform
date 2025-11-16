@@ -25,21 +25,21 @@ variable "environment" {
 variable "owner" {
   type =  string
 }
-
+git push -u origin main
 variable "subscription_id" {
   type=string
 }
 
 locals {
   # Tworzenie całych nazw uprzednio nie jest dobrą praktyką, późniejsze zarządzanie zasobami jest utrudnione
-resourcegroup_name = "rg-${var.environment}-${var.owner}"
-  storageaccount_name = "sa-${var.environment}-${var.owner}"
+  resourcegroup_name  = "rg-${var.environment}-${var.owner}"
+  storageaccount_name = replace("sa-${var.environment}-${var.owner}","-","")
 }
 
 # Stwórz Resource Group
 resource "azurerm_resource_group" "tfrg" {
   name     = local.resourcegroup_name
-  locaton = "West Europe"
+  location = "Poland Central"
 }
 
 # Stwórz Storage Account
