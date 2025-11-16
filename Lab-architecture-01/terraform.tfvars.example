@@ -1,0 +1,4 @@
+subscription_id       = YourSubscriptionID
+environment           = "dev"
+location              = "northeurope"
+owner                 = "yourname"
